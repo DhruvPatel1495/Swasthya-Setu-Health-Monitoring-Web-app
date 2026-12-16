@@ -9,7 +9,6 @@ import { Button } from '../components/common/Button';
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('Patient');
   const [error, setError] = useState(null);
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -99,17 +98,6 @@ const Login = () => {
             required
           />
 
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-400">Login As</label>
-            <select
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="w-full bg-dark-bg border border-dark-border rounded-lg px-4 py-2 text-white focus:border-primary outline-none"
-            >
-              <option value="Patient">Patient</option>
-              <option value="Doctor">Doctor</option>
-            </select>
-          </div>
 
           <Button type="submit" className="w-full mt-4">Sign In</Button>
         </form>
