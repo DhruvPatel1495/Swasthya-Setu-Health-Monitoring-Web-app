@@ -1,5 +1,6 @@
 import Appointment from '../models/Appointment.js';
 import User from '../models/User.js';
+import Doctor from '../models/Doctor.js';
 
 export const createAppointment = async (req, res) => {
   try {
@@ -69,8 +70,10 @@ export const updateAppointmentStatus = async (req, res) => {
 
 export const getAvailableDoctors = async (req, res) => {
   try {
-    const doctors = await User.find({ role: 'Doctor' }).select('-password');
-    res.status(200).json(doctors);
+    const doctors = await User.find({ role: 'Doctor' }).select('name').lean();
+    const profiles = await Doctor.find({ userId: { $in: doctors.map(d => d._id) } }).select('userId specialization pricing').lean();
+    const byUser = new Map(profiles.map(p => [String(p.userId), p]));
+    res.status(200).json(doctors.map(d => ({ ...d, specialization: byUser.get(String(d._id))?.specialization ?? null, pricing: byUser.get(String(d._id))?.pricing ?? null })));
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
