@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { API_URL } from '../config';
 import { AuthContext } from '../context/AuthContext';
-import { Calendar as CalendarIcon, Clock, CheckCircle, XCircle, ChevronRight, Plus, MapPin, Video } from 'lucide-react';
-import { TableSkeleton, CardSkeleton } from '../components/common/Skeleton';
-import { EmptyState } from '../components/common/EmptyState';
+import { Calendar as CalendarIcon, Clock, XCircle, ChevronRight, Plus, MapPin, Video } from 'lucide-react';
+import { CardSkeleton } from '../components/common/Skeleton';
 
 const Appointments = () => {
   const { token, user } = useContext(AuthContext);
@@ -219,7 +218,7 @@ const Appointments = () => {
                <div className="group">
                  <label className="block text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-3 px-1">Specialist Provider</label>
                  <select required value={formDoctorId} onChange={e => setFormDoctorId(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white focus:border-primary outline-none transition-all appearance-none cursor-pointer">
-                   {doctors.map(d => <option key={d._id} value={d._id} className="bg-dark-card">{d.name}</option>)}
+                   {doctors.map(d => <option key={d._id} value={d._id} className="bg-dark-card">{d.name}{d.specialization ? ` — ${d.specialization}` : ''}{d.pricing != null ? ` — ₹${d.pricing}` : ' — Fee not listed'}</option>)}
                  </select>
                </div>
                <div className="grid grid-cols-2 gap-6">
